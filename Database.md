@@ -7,7 +7,7 @@
             - `C:\Program Files\PostgreSQL\[postgres version]\lib`
         2. Run the command prompt and type `psql`, you should be prompted to put your password in.
 
-Set Up Local Database
+# Set Up Local Database
 1. open the `psql` tool and just hit enter to default everything (optionally create username/password)
 2. `\list`
 3. `CREATE DATABASE lower_case_name;`
