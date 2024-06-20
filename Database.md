@@ -67,6 +67,61 @@ export { User, define, type IUser }
 
 
 ## Creating Queries
+All database queries are implemented with [sequelize](https://sequelize.org/) as opposed to raw SQL. Sequelize allows us to easily implement database tables in JS/TS and ensures data is handled securely. All queries are implemented as a static function in [src/database/services/](/RIT-Crowd-Comic/app-data/tree/main/src/database/services/), in a file labeled `ModelService.ts`. Here is an example of how `UserService.ts` is implemented.
+```ts
+
+/**
+ * Information required to create a new user
+ */
+interface UserConfig {
+    username: string,
+    password: string,
+    email: string,
+    display_name: string,
+}
+
+interface AuthenticateFail {
+    success: boolean,
+    message?: string;
+}
+
+interface AuthenticateSuccess {
+    success: boolean,
+    [key: string]: any
+}
+
+/**
+ * Perform queries on the 'users' table
+ */
+class UserService {
+    /**
+     * Create a new user
+     * @param {} newUser 
+     */
+    static async createUser(newUser: UserConfig): Promise<AuthenticateSuccess | AuthenticateFail> {
+        try {
+            // deconstruct the response to ensure only wanted data is returned
+            const { username, display_name, email } = await User.create({
+                username: newUser.username,
+                display_name: newUser.display_name,
+                password: await hash(newUser.password, PASSWORD_SALT_ROUNDS),
+                email: newUser.email,
+            });
+            return { username, display_name, email, success: true };
+        }
+        catch (err) {
+            return {
+                success: false,
+                message: (err as Error).message
+            }
+        }
+    }
+    // ... additional static query methods
+}
+
+export default UserService
+```
+
 
 ## Testing Queries
 
