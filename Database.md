@@ -8,10 +8,11 @@
         2. Run the command prompt and type `psql`, you should be prompted to put your password in.
 
 ## Set Up Local Database
-1. open the `psql` tool and just hit enter to default everything (optionally create username/password)
+1. open the `psql` tool and just hit enter to default everything (optionally create username/password or enter the name of an existing database)
 2. `\list`
 3. `CREATE DATABASE lower_case_name;`
 4. `\list` - review the new database you just created
+5. `\c your_new_database` - connect to the database
 5. Test out any SQL queries you want with the new database
 `\?` or `\help` to check out additional commands
 
