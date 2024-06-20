@@ -142,7 +142,7 @@ syncTables(sequelize).then(
 ```
 To Ensure data is actually modified correctly, open an instance of `psql` and look through the tables in your local test database. Example commands
 ```
-\dt                  -- optional if you're already connected
 \c test_database     -- optional if you're already connected
+\dt                  -- list all tables
 select * from users; -- ';' is required to run a SQL query
 ```
