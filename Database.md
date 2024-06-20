@@ -131,13 +131,13 @@ syncTables(sequelize).then(
     async () => {
         console.log(await UserService.createUser(
         {
-            username: 'asdf', 
-            password: 'hi', 
-            email: 'hi', 
-            display_name: 'asdf'
+            username: 'testUser', 
+            password: 'asdfASDF1$', 
+            email: 'example@example.com', 
+            display_name: 'James Bond'
         }));
 
-        console.log(await UserService.authenticate('asdf', 'hi'))
+        console.log(await UserService.authenticate('testUser', 'asdfASDF1$'))
     } );
 ```
 To Ensure data is actually modified correctly, open an instance of `psql` and look through the tables in your local test database. Example commands
