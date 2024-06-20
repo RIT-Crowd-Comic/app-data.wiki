@@ -125,3 +125,24 @@ export default UserService
 
 ## Testing Queries
 
+Queries should be tested on a local database (i.e. set .env `DATABASE_URL=postgres://user:pass@localhost:5432/example_database`). For now, test queries can be created in `database/index.ts` after the tables are synced.
+```ts
+syncTables(sequelize).then(
+    async () => {
+        console.log(await UserService.createUser(
+        {
+            username: 'asdf', 
+            password: 'hi', 
+            email: 'hi', 
+            display_name: 'asdf'
+        }));
+
+        console.log(await UserService.authenticate('asdf', 'hi'))
+    } );
+```
+To Ensure data is actually modified correctly, open an instance of `psql` and look through the tables in your local test database. Example commands
+```
+\dt                  -- optional if you're already connected
+\c test_database     -- optional if you're already connected
+select * from users; -- ';' is required to run a SQL query
+```
