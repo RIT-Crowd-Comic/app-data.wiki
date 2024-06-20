@@ -6,4 +6,14 @@
             - `C:\Program Files\PostgreSQL\[postgres version]\bin`
             - `C:\Program Files\PostgreSQL\[postgres version]\lib`
         2. Run the command prompt and type `psql`, you should be prompted to put your password in.
-2. 
+
+Set Up Local Database
+1. open the `psql` tool and just hit enter to default everything (optionally create username/password)
+2. `\list`
+3. `CREATE DATABASE lower_case_name;`
+4. `\list` - review the new database you just created
+5. Test out any SQL queries you want with the new database
+`\?` or `\help` to check out additional commands
+
+Note: ALL SQL COMMANDS END IN A `;` (this also means you can spread queries over several lines, as long as the last one has a semicolon)
+** **
