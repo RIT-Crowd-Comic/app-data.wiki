@@ -66,6 +66,8 @@ export { User, define, type IUser }
 
 ```
 
+## Creating Associations (foreign keys)
+When using sequelize, [associations](https://sequelize.org/docs/v6/core-concepts/assocs/) are a necessity for creating foreign keys. Associations are created in [src/database/initializeModels.ts#setupAssociations](/RIT-Crowd-Comic/app-data/tree/main/src/database/initializeModels.ts) using one of the following Model instance methods: `hasOne()`, `hasMany()`, `belongsTo()`, `belongsToMany()`. A foreign key can be specified in any of the `has` methods. Any time a `has` method is called on a parent model, a complementary `belongsTo` must be called on the child model in order to correctly set up a relationship.
 
 ## Creating Queries
 All database queries are implemented with [sequelize](https://sequelize.org/) as opposed to raw SQL. Sequelize allows us to easily implement database tables in JS/TS and ensures data is handled securely. All queries are implemented as a static function in [src/database/services/](/RIT-Crowd-Comic/app-data/tree/main/src/database/services/), in a file labeled `ModelService.ts`. Here is an example of how `UserService.ts` is implemented.
