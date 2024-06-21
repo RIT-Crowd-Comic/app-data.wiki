@@ -70,7 +70,22 @@ export { User, define, type IUser }
 ```
 
 ## Creating Associations (foreign keys)
-When using sequelize, [associations](https://sequelize.org/docs/v6/core-concepts/assocs/) are a necessity for creating foreign keys. Associations are created in [src/database/initializeModels.ts#setupAssociations](/RIT-Crowd-Comic/app-data/tree/main/src/database/initializeModels.ts) using one of the following Model instance methods: `hasOne()`, `hasMany()`, `belongsTo()`, `belongsToMany()`. A foreign key can be specified in any of the `has` methods. Any time a `has` method is called on a parent model, a complementary `belongsTo` must be called on the child model in order to correctly set up a relationship.
+When using sequelize, [associations](https://sequelize.org/docs/v6/core-concepts/assocs/) are a necessity for creating foreign keys. Associations are created in [src/database/initializeModels.ts#setupAssociations](/RIT-Crowd-Comic/app-data/tree/main/src/database/initializeModels.ts) using one of the following Model instance methods: `hasOne()`, `hasMany()`, `belongsTo()`, `belongsToMany()`. A foreign key can be specified in any of the `has` methods. Any time a `has` method is called on a parent model, a complementary `belongsTo` must be called on the child model in order to correctly set up a relationship. 
+
+```js
+const setupAssociations = (sequelize : Sequelize) => {
+
+    //grab the models
+    const { user, panel_set } = sequelize.models;
+
+    // 'foreignKey' refers to the foreign key inside of 'panel_set' and by default binds to the primary key of 'user'
+    // 'sourceKey' is unnecessary here, but could be used when binding to an attribute other than the primary key.
+    user.hasOne(panel_set, { foreignKey: 'author_id', sourceKey: 'id' });
+    panel_set.belongsTo(user);
+
+    //set up the relationships
+};
+```
 
 ## Creating Queries
 All database queries are implemented with [sequelize](https://sequelize.org/) as opposed to raw SQL. Sequelize allows us to easily implement database tables in JS/TS and ensures data is handled securely. All queries are implemented as a static function in [src/database/services/](/RIT-Crowd-Comic/app-data/tree/main/src/database/services/), in a file labeled `ModelService.ts`. Here is an example of how `UserService.ts` is implemented.
