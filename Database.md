@@ -146,6 +146,12 @@ syncTables(sequelize).then(
         console.log(await UserService.authenticate('testUser', 'asdfASDF1$'))
     } );
 ```
+
+To isolate and test the database queries, run the following command into the VSCode terminal
+```
+npx ts-node .\src\database\index.ts
+```
+
 To Ensure data is actually modified correctly, open an instance of `psql` and look through the tables in your local test database. Example commands
 ```
 \c test_database     -- optional if you're already connected
