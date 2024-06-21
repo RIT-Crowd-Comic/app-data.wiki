@@ -6,6 +6,9 @@
             - `C:\Program Files\PostgreSQL\[postgres version]\bin`
             - `C:\Program Files\PostgreSQL\[postgres version]\lib`
         2. Run the command prompt and type `psql`, you should be prompted to put your password in.
+2. If you're having issues importing `sequelize`, `@sequelize/core`, `..`, or `sequelize-typescript` after running `npm i`:
+   - close and reopen your IDE
+   - restart your PC
 
 ## Set Up Local Database
 1. open the `psql` tool and just hit enter to default everything (optionally create username/password or enter the name of an existing database)
